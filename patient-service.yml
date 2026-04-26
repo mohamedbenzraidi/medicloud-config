@@ -1,0 +1,20 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: patient-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/medicloud_patients
+    username: medicloud
+    password: secret   # ⚠️ En prod : utilise des Secrets K8s, jamais en clair ici
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}   # ← Variable d'environnement (bonne pratique !)
+    expiration: 86400000    # 24h en millisecondes
